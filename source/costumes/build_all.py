@@ -16,6 +16,9 @@ MANEYE.update({'kinoko': (45, 202, 101, 206), 'dragonarmor': (55, 219, 111, 223)
 # 2026-10 2回目（ピッちゃん作）35種
 MANEYE.update({'teahat': (49, 162, 103, 167), 'detective': (65, 161, 119, 166), 'cyber': (51, 165, 105, 171), 'starangel': (53, 176, 109, 182), 'tiara': (50, 155, 103, 160), 'strawdress': (48, 156, 101, 161), 'blackmaid': (47, 157, 100, 162), 'planet': (47, 158, 100, 164), 'akiha': (53, 159, 109, 164), 'candy': (52, 160, 108, 166), 'yozora': (51, 163, 107, 168), 'fox': (51, 162, 108, 166), 'candycorn': (59, 200, 116, 207), 'spider': (61, 188, 119, 194), 'scarecrow': (84, 190, 141, 197), 'hbunny': (59, 202, 118, 211), 'mummyhood': (78, 201, 136, 208), 'blackcat': (60, 194, 117, 201), 'bat': (63, 191, 120, 197), 'usagihood': (65, 164, 112, 171), 'bard': (48, 172, 102, 175), 'thief': (67, 161, 121, 167), 'flameknight': (52, 164, 106, 170), 'sakuraangel': (48, 181, 103, 186), 'starsailor': (50, 169, 104, 175), 'leafdress': (59, 168, 114, 174), 'nightwitch': (56, 175, 111, 181), 'lion': (72, 191, 128, 197), 'panda': (64, 190, 120, 192), 'giraffe': (63, 186, 119, 192), 'penguin': (63, 188, 119, 194), 'elephant': (70, 195, 127, 202), 'zebra': (62, 193, 117, 200), 'monkey': (78, 188, 134, 195), 'flamingo': (67, 223, 123, 231)})
 SRC.update({k:k for k in ['teahat', 'detective', 'cyber', 'starangel', 'tiara', 'strawdress', 'blackmaid', 'planet', 'akiha', 'candy', 'yozora', 'fox', 'candycorn', 'spider', 'scarecrow', 'hbunny', 'mummyhood', 'blackcat', 'bat', 'usagihood', 'bard', 'thief', 'flameknight', 'sakuraangel', 'starsailor', 'leafdress', 'nightwitch', 'lion', 'panda', 'giraffe', 'penguin', 'elephant', 'zebra', 'monkey', 'flamingo']})
+# 2026-12 クリスマス 11種（ユーザーが先に作ってもらっていた 緑背景の3枚。衣装の緑は 暗い深緑なので 背景抜きは そのままで きれいに抜ける）
+MANEYE.update({"giftbox": (74, 194, 129, 199), "choir": (61, 194, 117, 198), "snowfairy": (72, 197, 127, 202), "reindeer": (72, 194, 127, 197), "snowman": (60, 194, 115, 198), "santadress": (71, 198, 126, 203), "treesuit": (64, 201, 117, 205), "santacape": (72, 194, 125, 197), "starcape": (60, 195, 115, 198), "wreathcape": (70, 199, 124, 201), "gingerbread": (57, 201, 113, 202)})
+SRC.update({k:k for k in ['reindeer','snowman','santadress','treesuit','giftbox','choir','snowfairy','santacape','starcape','wreathcape','gingerbread']})
 # 2コマ目で触角が折れる衣装は2コマ目を使わない
 NOF2={'pumpkinhood','candycorn','scarecrow','hbunny','mummyhood'}
 NEWSET=set(MANEYE)-{'devil2','gothic'}
@@ -30,6 +33,8 @@ CAT={'animal':['bear','chick','dog','cat','rabbit',
  'season':['sakura','randoseru','yukata','goldfish','asagao','higanbana','jugoya','momiji','witch','santa','newyear',
            'sakuradress','hibiscus','pumpkin','pumpkinhood','obake','mummy','snow','ume','harugi',
            'akiha','scarecrow','candycorn','spider','hbunny','mummyhood','blackcat','bat','sakuraangel'],
+ # クリスマスは 別シート c_xmas.png（きせつシートに足すと 256色に まとめるときに 前の衣装の色が くずれるため）。ゲームでは「きせつ」タブに出す（OCAT_SHEET）
+ 'xmas':['reindeer','snowman','santadress','treesuit','giftbox','choir','snowfairy','santacape','starcape','wreathcape','gingerbread'],
  'work':['explorer','chef','nurse','musician','delivery','miko','idol','maid','painter','circus','diver','detective','bard'],
  'fashion':['ribbon','flower','crown','sailor','knit','hoodie','gothic','marine','marine2','headphone','alice','patchwork','toy','cyber','blackmaid'],
  'relax':['pajama','bath','camping','raincoat','kinoko','forest','leafdress'],

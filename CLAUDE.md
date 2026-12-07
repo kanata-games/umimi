@@ -13,6 +13,7 @@
 - **本番・開発版のリンクは絶対に変えない**。Artifact を公開するときは必ず `url` に下の既存URLを渡す（url なしで公開すると別リンクが新しくできてしまう）。別の会話から更新する前に、いったん `action: "read"` でその URL を読む
 - 公開するとき、画像は `files` に**絶対パス**で全部渡す：`c_animal.png` `c_food.png` `c_season.png` `c_work.png` `c_fashion.png` `c_relax.png` `c_dream.png` `c_adv.png` `c_princess.png`、2コマ目の `c_<分類>2.png`（9枚）、`umimi-sprites.png` `visitors.png` `roomtex.png` `f_base.png` `f_pearl.png` `f_autumn.png` `f_halloween.png` `f_craft.png` `f_forest.png` `f_farm.png` `bg_forest.png` `bg_forest_n.png` `ex_shallows.png` `ex_wreck.png` `ex_deep.png`。capability は `downloads`（前のバージョンから引き継がれる）
 - 開発版は `<title>ウミミの箱庭</title>` を `<title>ウミミの箱庭 開発版</title>` に置き換えたものを公開する
+- **2026-12 からの公開のしかた**：公開ツールが変わり、外枠（doctype など）を自分で付ける必要がある。`python3 source/build_artifact.py dev|prod <出力先>` で index.html を作り、`publish_files` に slug・base_version（`get_artifact` で取る）と index.html だけを渡す（patch なので画像は残る。変えた png だけ足す）。slug：開発版 `9ecb54f0-24e9-45ad-abba-a22621f80cf5`／本番 `b07a2ebe-8c77-4f1d-bb1f-4900dac9355a`
 - 確認用：ローカルで `python3 -m http.server` を立て、`<!doctype html><meta charset=utf-8>` を先頭に付けた試験用コピーを Playwright（/opt/pw-browsers）で開く。本体は IIFE なので、試すときは試験用コピーにだけ window.__xxx のフックを足す
 - 公開するときは「開発版か本番か」を必ずユーザーに伝える。本番は OK が出てから
 
@@ -112,8 +113,31 @@
   - ウミミは pickNext で 9% `tryFeeder()` → 箱の よこで eat → `feederEat()`（なかよし+1、おやつは CROPS の aff・表情）。るすのあいだは 40分に1回 たべる（`feederAway()`、日記に のこる）。森に おいた箱は 飾りだけ
   - しずむ アオサの絵も ピッちゃん作（aosa1／aosa2 を ランダム）
 - にっき（2026-10-17）：「〜していた」の ひとことは `DIA`（ふつう・性格・2匹・3匹・よる/ひる・かざり・イベント・天気）＋ おきがえ・芸・森・はたけ・たんけん から `diaryLines()` が えらぶ（約140文）。るすのあいだは `awayDiary(mins)`（2時間未満1つ／8時間未満2つ／それ以上3つ）、開いているあいだは `liveDiaryTick()`（40〜70分に1つ、1日6つまで、`S.diaryLive`）。さいきん30件と おなじ文は 出さない
-- 貝殻窯の案（相談中）：ウミミのために 料理を焼く（せんべい・タルト・グラタン・パイ、ひみつの好物）
-- 次の予定：C エリア
+- 貝殻窯：2026-12 に実装した（下の「クリスマス2026」）
+- 次の予定：C エリア（2026-12 は 先に クリスマスを 作った）
+- 2026-12-08 時点：本番＝開発版＝GitHub Pages＝`source/game.html`（クリスマス2026 まで反映済み）
+
+## クリスマス2026（2026-12-07 開発版に追加。2026-12-08 本番・Pages に反映。デスクトップ版は まだ）
+- かいがらがま（森の窯をタップ → `#kilnp`、`buildKilnPanel()`）：`BAKES` 9種。いつもの5種（レタスせんべい senbei／ほしのクッキー cookie／いちごのタルト tart／きのこグラタン gratin／つきのみパイ pie）＋ `xmas:1` の4種（ウミミクッキー ginger／ホットココア cocoa／シュトーレン stollen／ブッシュドノエル buche）は `evOn('xmas')` のあいだだけ やける。焼き時間は実時間（`min` 分）、いちどに `KILN_SLOTS`=2。`S.kiln = {slots:[{k,t0,end,told}], n, fav:{ウミミid:キー}}`
+  - やいた物は `MATS` の `baked:1`（`S.mats`）。いつもの海の「ごはん」で えらべる（`FOOD_KEYS`）、おやつばこにも入る。たべたときは `treatFx()`（はたけの作物と共通、`foodFx()`）
+  - ひみつの こうぶつ：`favOf(u)`（born と id から決まる。いつもの5種のどれか）。あげると なかよし+3 と思い出・日記、`S.kiln.fav` に記録（窯のパネルに出る）
+  - 絵はコード（`drawBaked()`）。ピッちゃんの絵が届いたら f_*.png に `m_<キー>` で入れれば `drawMat()` が自動で絵を使う
+  - テスト用：`#kama` で 1分＝0.1秒
+- アドベントカレンダー（イベントパネルの中、`renderXmasCard()`）：`ADVENT` 25日ぶん。すぎた日も あけられる。`S.advent = {y, open:[日]}`。あけられる窓があると イベントのチップに ピンクの点（`advBadge()`）
+- ツリーの かざりつけ：`ORN` 9種（貝がら・海ガラス・しんじゅ・ウミミクッキーは そざいを1こ使う／ベル・リボン・キャンディケイン・ゆきのけっしょう・つきのかざりは アドベントでもらう `S.xtree.inv`）。1日 `XTREE_DAY`=5こ、`XTREE_MAX`=20こで かんせい。5・10・15・20こで ごほうび（`XTREE_MILE`）。`S.xtree = {y, orn:[キー], inv, day, dayN}`。水そうのツリーは `drawXTree()`（かざりの数で 1.1〜2倍に そだつ。場所を x=.86 → .78 に動かした。タップでイベントパネル）。写真のスタンプは もとの絵
+- クリスマスの かざり（`DECOR` の `xmas:1`、シリーズ「クリスマス」）：つきのキャンドル xcandle／プレゼントの やま xgifts／ゆきだるま xsnowman／かいがらの リース xwreath／ウミミの スノードーム xdome（アドベントの 5・10・15・20・25日）＋ ちいさな ツリー xminitree（ツリーかんせい）。`S.unlocked` で解放。絵はコード（`drawXDecor()`）。ピッちゃんの絵が届いたら img:1 に差し替える
+- 訪問者は クリスマスのあいだ サンタぼうし（`VIS_HAT` に 種類ごとの位置、`drawVisHat()`）
+- クリスマスの おきがえ 11種（2026-12-07 開発版に追加）：reindeer トナカイ／snowman ゆきだるま／santadress サンタドレス／treesuit ツリーのきぐるみ／giftbox プレゼントばこ／choir せいかたい／snowfairy ゆきのようせい／santacape サンタケープ／starcape せいやのケープ／wreathcape リースのケープ／gingerbread ジンジャーブレッド。みんな `how:{months:[12]}`
+  - ユーザーが先に作ってもらっていた 緑背景の3枚（1枚に 2種×2コマが 2段）。衣装の緑（ツリー・リース・ひいらぎ）は 暗い深緑なので、いつもの背景抜きで 欠けずに抜けた（マゼンタに作り直さなくてよい）
+  - シートは別の `c_xmas.png`／`c_xmas2.png`（CAT の 'xmas'）。きせつシートに足すと 256色に まとめるときに 前の衣装の色と ふちが くずれるため。ゲームでは `OCAT_SHEET` で「きせつ」タブに出す。**公開するときは この2枚も files に足す**
+  - build_all.py を回すと ほかの c_*.png も 中身は同じで バイト列だけ変わるので、変えていないシートは `git checkout` で戻す
+  - 青・紫の giftbox／starcape／snowfairy は `COS_KEEP`。2コマ目は 1コマ目と ほぼ同じ絵（ろうそくの火などが 少し ちがうだけ）
+- かざり6種と おかし9種の絵も 届いて差し替え済み（2026-12-07）：シートは `f_xmas.png`（build_furniture2.py の SERIES 'xmas'。かざりは マゼンタ背景の1枚を切り分け、おかしは 緑背景で1枚ずつ `src/m_<キー>.png`）。**公開するときは f_xmas.png も files に足す**
+  - 'xmas' の絵は 緑の にじみ消しを しない（NOSPILL）うえ、絵の内側で 半透明に なった所を もとの色に戻す（`restore_inner`。グラタンの 緑の豆や ピンクのリボンが 欠けないように）
+  - game.html の `FIMG.m` は furniture_meta.json と 完全には同じでない（jbox・chandelier など）ので、丸ごと置き換えず 足した分だけ 追記する
+  - 絵の読み込み前だけ コードの絵（`drawXDecor()`／`drawBaked()`）が出る。オーナメントと 水そうのツリーは コードの絵のまま
+- **日にちの しばりは ゆるく**（ユーザーの希望：25日は忙しくて遊べないかもしれない）：イベント `EV.xmas` は 12/1〜12/31。アドベントの窓は 31日まで さかのぼって開けられる。プレゼントは「24日からの さいしょに遊んだ日」に届く（前は 24・25日だけ）。衣装は 12月なら全部もらえる。特定の日でないと もらえない物は 作らない
+- のこり：水そうのツリーと オーナメント9種の絵（ピッちゃんへの依頼文を 2026-12-08 に渡した。本体・星・プレゼント・オーナメントを 部品で頼んでいる。届いたら `XTREE_SLOTS` の位置を 絵に合わせる）。デスクトップ版は `desktop_head.html` に要素の追加は不要（窯のパネルは JS で作る）が、build_desktop.py の置き換え文字列が合うか確認する
 
 ## ゲームの中身（game.html の主な定数）
 - `OUTFITS` おきがえ123種、`HEADWEAR`、`PERS` 性格、`DECOR` 飾り、`RECOLOR`/`PALS` ウミミの色
