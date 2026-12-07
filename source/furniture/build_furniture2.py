@@ -14,12 +14,23 @@ SERIES = {
  'farm':    {'fplot':(112,112),'p_lettuce_1':(34,34),'p_lettuce_2':(54,54),'p_lettuce_3':(78,78),'p_berry_1':(48,48),'p_berry_2':(57,57),'p_berry_3':(74,74),'p_mush_1':(24,24),'p_mush_2':(43,43),'p_mush_3':(82,82),'p_moonfruit_1':(27,27),'p_moonfruit_2':(44,44),'p_moonfruit_3':(58,58),'m_lettuce':(60,26),'m_berry':(56,22),'m_mush':(56,24),'m_moonfruit':(56,22),'m_bento':(64,30),'tbox_0':(96,96),'tbox_1':(96,96),'tbox_2':(97,97),'abox_1':(97,97),'abox_2':(101,101),'aosa1':(48,30),'aosa2':(40,24)},
  # 2026-12 クリスマス：かざり6種（マゼンタ背景の1枚を 切り分けた）＋ かいがらがまの おかし9種（緑背景で 1枚ずつ）
  'xmas':    {'xcandle':(63,42),'xgifts':(117,78),'xsnowman':(93,62),'xwreath':(93,62),'xdome':(102,68),'xminitree':(75,50),
-             'm_senbei':(64,30),'m_cookie':(64,30),'m_tart':(60,28),'m_pie':(60,28),'m_gratin':(68,32),'m_ginger':(64,30),'m_cocoa':(52,24),'m_buche':(64,30),'m_stollen':(64,30)},
+             'm_senbei':(64,30),'m_cookie':(64,30),'m_tart':(60,28),'m_pie':(60,28),'m_gratin':(68,32),'m_ginger':(64,30),'m_cocoa':(52,24),'m_buche':(64,30),'m_stollen':(64,30),
+             # 水そうの 大きいツリーの部品（2026-12-08、マゼンタ背景の1枚を切り分け）：本体・星・プレゼント3つ・オーナメント9種。水そう幅は drawXTree() の単位
+             'xtree':(110,72),'xstar':(40,22),'xgift1':(30,16),'xgift2':(30,15),'xgift3':(30,17),
+             'o_shell':(24,9),'o_glass':(24,8),'o_pearl':(24,8),'o_ginger':(26,10),'o_bell':(24,8),'o_ribbon':(24,9),'o_cane':(24,7),'o_snow':(24,9),'o_moonorn':(24,8),
+             'xhat':(44,22)},   # 訪問者に かぶせる サンタぼうし（緑背景で1枚）
+ # 2026-12 お正月：かざり6種（マゼンタ背景の1枚を 切り分け）＋ かいがらがまの 料理4種（マゼンタ背景の1枚を 切り分け）
+ 'newyear': {'nkadomatsu':(78,52),'nkagami':(84,56),'nkotatsu':(129,86),'ndaruma':(78,52),'nhagoita':(60,40),'nema':(93,62),
+             'm_mochi':(64,30),'m_oshiruko':(60,28),'m_ozoni':(60,28),'m_osechi':(60,28),
+             'nfuku0':(90,60),'nfuku1':(90,60)},   # ふくぶくろ（とじた・あけた。マゼンタ背景の1枚を 左右に分けた）
+ # 2026-12 かいがらがまの いつもの料理12種（マゼンタ背景の 2×2 が 3枚。split_food.py で 切り分け）
+ 'food':    {'m_chowder':(64,31),'m_mushipan':(62,29),'m_takikomi':(66,32),'m_honey':(60,28),'m_oden':(66,32),'m_pudding':(62,29),
+             'm_parfait':(54,25),'m_taiyaki':(66,32),'m_onigiri':(60,28),'m_pasta':(64,31),'m_tamago':(64,31),'m_sando':(60,28)},
  'halloween':{'pumpkinstand':(85,80),'hrug':(170,120),'ghostcushion':(85,72),'hframe':(80,0),'candytable':(105,82),'hshelf':(115,100),'jbox':(85,74,4,'b'),'chandelier':(130,0,3,'t')},
 }
 NOSPILL={'fkelp1','fkelp2','frock1'}  # 緑っぽい 海藻は 緑の にじみ消しを しない
-NOSPILL |= set(SERIES['xmas'])
-INNER = set(SERIES['xmas'])   # 絵の内側で 半透明に なった所（グラタンの 緑の豆、ピンクの リボンなど 背景色に 近い色）を もとの色に 戻す
+NOSPILL |= set(SERIES['xmas']) | set(SERIES['newyear']) | set(SERIES['food'])
+INNER = set(SERIES['xmas']) | set(SERIES['newyear']) | set(SERIES['food'])   # 絵の内側で 半透明に なった所（グラタンの 緑の豆、ピンクの リボンなど 背景色に 近い色）を もとの色に 戻す
 def restore_inner(a, rgba):
     al=rgba[...,3]; lab,k=ndimage.label(al<250)
     if not k: return rgba

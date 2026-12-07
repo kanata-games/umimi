@@ -1,5 +1,5 @@
 // ウミミの箱庭 オフライン用（build_pages.py が作る。直接書きかえない）
-const VERSION = 'ec346bf848';
+const VERSION = 'f7e094c5d6';
 const CACHE = 'hakoniwa-' + VERSION;   // 同じサイトの umimi-portal と かぶらない名前
 const FONTS = 'hakoniwa-fonts';
 const ASSETS = [
@@ -18,12 +18,16 @@ const ASSETS = [
   'c_fashion2.png',
   'c_food.png',
   'c_food2.png',
+  'c_newyear.png',
+  'c_newyear2.png',
   'c_princess.png',
   'c_princess2.png',
   'c_relax.png',
   'c_relax2.png',
   'c_season.png',
   'c_season2.png',
+  'c_winter.png',
+  'c_winter2.png',
   'c_work.png',
   'c_work2.png',
   'c_xmas.png',
@@ -35,8 +39,10 @@ const ASSETS = [
   'f_base.png',
   'f_craft.png',
   'f_farm.png',
+  'f_food.png',
   'f_forest.png',
   'f_halloween.png',
+  'f_newyear.png',
   'f_pearl.png',
   'f_xmas.png',
   'icon-180.png',

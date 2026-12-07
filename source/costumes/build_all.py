@@ -19,11 +19,17 @@ SRC.update({k:k for k in ['teahat', 'detective', 'cyber', 'starangel', 'tiara', 
 # 2026-12 クリスマス 11種（ユーザーが先に作ってもらっていた 緑背景の3枚。衣装の緑は 暗い深緑なので 背景抜きは そのままで きれいに抜ける）
 MANEYE.update({"giftbox": (74, 194, 129, 199), "choir": (61, 194, 117, 198), "snowfairy": (72, 197, 127, 202), "reindeer": (72, 194, 127, 197), "snowman": (60, 194, 115, 198), "santadress": (71, 198, 126, 203), "treesuit": (64, 201, 117, 205), "santacape": (72, 194, 125, 197), "starcape": (60, 195, 115, 198), "wreathcape": (70, 199, 124, 201), "gingerbread": (57, 201, 113, 202)})
 SRC.update({k:k for k in ['reindeer','snowman','santadress','treesuit','giftbox','choir','snowfairy','santacape','starcape','wreathcape','gingerbread']})
+# 2026-12 冬の おきがえ 6種（つきのかけらで こうかん。緑背景の2枚）
+MANEYE.update({"sailorcoat": (74, 194, 130, 198), "hanten": (62, 194, 118, 198), "iceexplorer": (73, 196, 129, 200), "onsenhaori": (77, 200, 133, 205), "sealbaby": (60, 207, 116, 212), "beret": (77, 202, 131, 209)})
+SRC.update({k:k for k in ['sailorcoat','hanten','iceexplorer','onsenhaori','sealbaby','beret']})
+# 2026-12 お正月の おきがえ 4種（緑背景の1枚。ししまいの目は 獅子の目と まちがえるので 手で入れた）
+MANEYE.update({"furisode": (71, 193, 125, 196), "hakama": (61, 195, 116, 199), "shishimai": (69, 203, 123, 206), "fukubukuro": (69, 189, 123, 191)})
+SRC.update({k:k for k in ['furisode','hakama','shishimai','fukubukuro']})
 # 2コマ目で触角が折れる衣装は2コマ目を使わない
 NOF2={'pumpkinhood','candycorn','scarecrow','hbunny','mummyhood'}
 NEWSET=set(MANEYE)-{'devil2','gothic'}
 NOEYE=set(['kinoko', 'dragonarmor', 'mummy', 'diver', 'pumpkin', 'knight', 'obake', 'mahouhood'])
-SCALEFIX={'giraffe':.94,'bath':.9,'maid':1.22,'hoodie':.92,'jugoya':.8,'zansho':.88,'camping':.92,'goldfish':.92,'ghostmaid':.92}
+SCALEFIX={'fukubukuro':.86,'giraffe':.94,'bath':.9,'maid':1.22,'hoodie':.92,'jugoya':.8,'zansho':.88,'camping':.92,'goldfish':.92,'ghostmaid':.92}
 S=0.8; CW,CH=240,208  # stored cell (scale-1 coords 300x260)
 EX,EY=130,165          # right-eye position in scale-1 cell coords
 # 分類ごとに別シート c_<分類>.png にする（ゲーム側は使うときだけ読み込む）。新しい衣装は SRC と CAT の両方に足す
@@ -35,6 +41,10 @@ CAT={'animal':['bear','chick','dog','cat','rabbit',
            'akiha','scarecrow','candycorn','spider','hbunny','mummyhood','blackcat','bat','sakuraangel'],
  # クリスマスは 別シート c_xmas.png（きせつシートに足すと 256色に まとめるときに 前の衣装の色が くずれるため）。ゲームでは「きせつ」タブに出す（OCAT_SHEET）
  'xmas':['reindeer','snowman','santadress','treesuit','giftbox','choir','snowfairy','santacape','starcape','wreathcape','gingerbread'],
+ # 冬の衣装も 別シート c_winter.png（「きせつ」タブに出す）
+ 'winter':['sailorcoat','hanten','iceexplorer','onsenhaori','sealbaby','beret'],
+ # お正月の衣装も 別シート c_newyear.png（「きせつ」タブに出す）
+ 'newyear':['furisode','hakama','shishimai','fukubukuro'],
  'work':['explorer','chef','nurse','musician','delivery','miko','idol','maid','painter','circus','diver','detective','bard'],
  'fashion':['ribbon','flower','crown','sailor','knit','hoodie','gothic','marine','marine2','headphone','alice','patchwork','toy','cyber','blackmaid'],
  'relax':['pajama','bath','camping','raincoat','kinoko','forest','leafdress'],
