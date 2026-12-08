@@ -26,11 +26,17 @@ SERIES = {
  # 2026-12 かいがらがまの いつもの料理12種（マゼンタ背景の 2×2 が 3枚。split_food.py で 切り分け）
  'food':    {'m_chowder':(64,31),'m_mushipan':(62,29),'m_takikomi':(66,32),'m_honey':(60,28),'m_oden':(66,32),'m_pudding':(62,29),
              'm_parfait':(54,25),'m_taiyaki':(66,32),'m_onigiri':(60,28),'m_pasta':(64,31),'m_tamago':(64,31),'m_sando':(60,28)},
+ # 2026-12-08 パーティーの飾り4種・年末の飾り4種・つりの さかな（マゼンタ背景の 2×2。split_quad.py で 切り分け）
+ 'party':   {'ptballoon':(93,62),'ptmirror':(96,64),'ptsoda':(126,84),'ptcake':(117,78)},
+ 'yearend': {'yesoba':(150,100),'yeclean':(96,64),'yebell':(144,96),'yebasket':(99,66)},
+ 'fish':    {'s_koaji':(120,40),'s_mizutama':(120,40),'s_hidamari':(120,40),'s_sangodai':(120,40),'s_hotaru':(120,40),'s_tsukiyo':(120,40),'s_shinju':(120,40),'s_mikazuki':(110,40),
+             's_manbo':(100,40),'s_ryugu':(140,50),'s_boot':(90,35),'s_lure':(40,20)},
  'halloween':{'pumpkinstand':(85,80),'hrug':(170,120),'ghostcushion':(85,72),'hframe':(80,0),'candytable':(105,82),'hshelf':(115,100),'jbox':(85,74,4,'b'),'chandelier':(130,0,3,'t')},
 }
 NOSPILL={'fkelp1','fkelp2','frock1'}  # 緑っぽい 海藻は 緑の にじみ消しを しない
-NOSPILL |= set(SERIES['xmas']) | set(SERIES['newyear']) | set(SERIES['food'])
-INNER = set(SERIES['xmas']) | set(SERIES['newyear']) | set(SERIES['food'])   # 絵の内側で 半透明に なった所（グラタンの 緑の豆、ピンクの リボンなど 背景色に 近い色）を もとの色に 戻す
+_MAG = set(SERIES['xmas']) | set(SERIES['newyear']) | set(SERIES['food']) | set(SERIES['party']) | set(SERIES['yearend']) | set(SERIES['fish'])   # マゼンタ背景で届いた物
+NOSPILL |= _MAG
+INNER = set(_MAG)   # 絵の内側で 半透明に なった所（グラタンの 緑の豆、ピンクの リボンなど 背景色に 近い色）を もとの色に 戻す
 def restore_inner(a, rgba):
     al=rgba[...,3]; lab,k=ndimage.label(al<250)
     if not k: return rgba

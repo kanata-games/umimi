@@ -25,11 +25,14 @@ SRC.update({k:k for k in ['sailorcoat','hanten','iceexplorer','onsenhaori','seal
 # 2026-12 お正月の おきがえ 4種（緑背景の1枚。ししまいの目は 獅子の目と まちがえるので 手で入れた）
 MANEYE.update({"furisode": (71, 193, 125, 196), "hakama": (61, 195, 116, 199), "shishimai": (69, 203, 123, 206), "fukubukuro": (69, 189, 123, 191)})
 SRC.update({k:k for k in ['furisode','hakama','shishimai','fukubukuro']})
+# 2026-12-08 年末4種・パーティー4種（ピッちゃん作、緑背景。1枚に 2種×2コマが 2段）
+MANEYE.update({"cracker": (46, 194, 102, 198), "tuxedo": (75, 194, 131, 198), "soda": (45, 199, 102, 204), "ribbondress": (75, 199, 131, 204), "sobaya": (43, 195, 99, 200), "osoji": (73, 196, 129, 200), "joya": (43, 193, 98, 198), "otsukai": (74, 193, 128, 199)})
+SRC.update({k:k for k in ['cracker','tuxedo','soda','ribbondress','sobaya','osoji','joya','otsukai']})
 # 2コマ目で触角が折れる衣装は2コマ目を使わない
 NOF2={'pumpkinhood','candycorn','scarecrow','hbunny','mummyhood'}
 NEWSET=set(MANEYE)-{'devil2','gothic'}
 NOEYE=set(['kinoko', 'dragonarmor', 'mummy', 'diver', 'pumpkin', 'knight', 'obake', 'mahouhood'])
-SCALEFIX={'fukubukuro':.86,'giraffe':.94,'bath':.9,'maid':1.22,'hoodie':.92,'jugoya':.8,'zansho':.88,'camping':.92,'goldfish':.92,'ghostmaid':.92}
+SCALEFIX={'joya':.91,'otsukai':.91,'fukubukuro':.86,'giraffe':.94,'bath':.9,'maid':1.22,'hoodie':.92,'jugoya':.8,'zansho':.88,'camping':.92,'goldfish':.92,'ghostmaid':.92}
 S=0.8; CW,CH=240,208  # stored cell (scale-1 coords 300x260)
 EX,EY=130,165          # right-eye position in scale-1 cell coords
 # 分類ごとに別シート c_<分類>.png にする（ゲーム側は使うときだけ読み込む）。新しい衣装は SRC と CAT の両方に足す
@@ -45,6 +48,9 @@ CAT={'animal':['bear','chick','dog','cat','rabbit',
  'winter':['sailorcoat','hanten','iceexplorer','onsenhaori','sealbaby','beret'],
  # お正月の衣装も 別シート c_newyear.png（「きせつ」タブに出す）
  'newyear':['furisode','hakama','shishimai','fukubukuro'],
+ # 2026-12-08 年末・パーティー（別シート c_yearend.png／c_party.png。ゲームでは「きせつ」タブ）
+ 'yearend':['sobaya','osoji','joya','otsukai'],
+ 'party':['cracker','tuxedo','soda','ribbondress'],
  'work':['explorer','chef','nurse','musician','delivery','miko','idol','maid','painter','circus','diver','detective','bard'],
  'fashion':['ribbon','flower','crown','sailor','knit','hoodie','gothic','marine','marine2','headphone','alice','patchwork','toy','cyber','blackmaid'],
  'relax':['pajama','bath','camping','raincoat','kinoko','forest','leafdress'],
